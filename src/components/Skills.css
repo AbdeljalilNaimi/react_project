@@ -1,0 +1,152 @@
+.skills {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #1a1f3a 0%, #0a0e27 50%, #1a1f3a 100%);
+  padding: 5rem 2rem;
+  position: relative;
+}
+
+.skills-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 1rem;
+  font-family: 'Cinzel', serif;
+  color: #ffd700;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.skills-intro {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #d4af37;
+  margin-bottom: 3rem;
+  font-family: 'Crimson Text', serif;
+  font-style: italic;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-bottom: 4rem;
+}
+
+.skill-card {
+  background: linear-gradient(135deg, rgba(244, 228, 193, 0.1) 0%, rgba(139, 90, 43, 0.1) 100%);
+  border: 2px solid #8b5a2b;
+  border-radius: 10px;
+  padding: 2rem;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.skill-card:hover::before {
+  opacity: 1;
+}
+
+.skill-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+  border-color: #ffd700;
+}
+
+.skill-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.skill-card h3 {
+  font-size: 1.5rem;
+  color: #f4e4c1;
+  margin-bottom: 1rem;
+  font-family: 'Cinzel', serif;
+}
+
+.power-bar {
+  background: rgba(139, 90, 43, 0.3);
+  border-radius: 20px;
+  height: 30px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #8b5a2b;
+}
+
+.power-level {
+  height: 100%;
+  background: linear-gradient(90deg, #b8860b 0%, #ffd700 50%, #b8860b 100%);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 10px;
+  transition: width 1s ease;
+  position: relative;
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -100% 0;
+  }
+  100% {
+    background-position: 100% 0;
+  }
+}
+
+.power-text {
+  color: #2d1810;
+  font-weight: bold;
+  font-size: 0.9rem;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+.ring-inscription {
+  background: linear-gradient(135deg, rgba(244, 228, 193, 0.1) 0%, rgba(139, 90, 43, 0.1) 100%);
+  border: 2px solid #ffd700;
+  border-radius: 10px;
+  padding: 2rem;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+}
+
+.inscription-text {
+  font-size: 1.3rem;
+  color: #ffd700;
+  font-family: 'Cinzel', serif;
+  font-style: italic;
+  line-height: 1.8;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+@media (max-width: 768px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .section-title {
+    font-size: 2rem;
+  }
+  
+  .inscription-text {
+    font-size: 1.1rem;
+  }
+}

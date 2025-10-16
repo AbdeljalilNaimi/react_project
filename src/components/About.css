@@ -1,0 +1,144 @@
+.about {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #2d1810 0%, #1a1f3a 100%);
+  padding: 4rem 2rem;
+}
+
+.parchment {
+  background: linear-gradient(180deg, #f4e4c1 0%, #e8d4a8 100%);
+  border-radius: 10px;
+  box-shadow: 
+    0 10px 40px rgba(0, 0, 0, 0.5),
+    inset 0 0 50px rgba(139, 90, 43, 0.1);
+  position: relative;
+  max-width: 1000px;
+  width: 100%;
+  padding: 3rem;
+  border: 3px solid #8b5a2b;
+}
+
+.parchment::before,
+.parchment::after {
+  content: '';
+  position: absolute;
+  background: #8b5a2b;
+  opacity: 0.3;
+}
+
+.parchment::before {
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  height: 2px;
+}
+
+.parchment::after {
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  height: 2px;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 2rem;
+  font-family: 'Cinzel', serif;
+  color: #2d1810;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.quote {
+  font-size: 1.3rem;
+  font-style: italic;
+  color: #5d4e37;
+  margin-bottom: 1.5rem;
+  font-family: 'Crimson Text', serif;
+  border-left: 4px solid #8b5a2b;
+  padding-left: 1rem;
+}
+
+.description {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #3e2723;
+  margin-bottom: 1.5rem;
+  font-family: 'Crimson Text', serif;
+  text-align: justify;
+}
+
+.journey-map {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+}
+
+.map-point {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+.point {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #8b5a2b;
+  border: 3px solid #5d4e37;
+  position: relative;
+}
+
+.point.active {
+  background: #ffd700;
+  border-color: #b8860b;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+.map-point span {
+  font-family: 'Crimson Text', serif;
+  color: #3e2723;
+  font-size: 1.1rem;
+}
+
+.map-line {
+  width: 3px;
+  height: 40px;
+  background: linear-gradient(180deg, #8b5a2b 0%, #5d4e37 100%);
+  margin-left: 8px;
+}
+
+@media (max-width: 768px) {
+  .about-content {
+    grid-template-columns: 1fr;
+  }
+  
+  .parchment {
+    padding: 2rem 1.5rem;
+  }
+  
+  .section-title {
+    font-size: 2rem;
+  }
+}

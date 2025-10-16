@@ -1,0 +1,154 @@
+.projects {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0a0e27 0%, #2d1810 100%);
+  padding: 5rem 2rem;
+}
+
+.projects-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 1rem;
+  font-family: 'Cinzel', serif;
+  color: #ffd700;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.projects-intro {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #d4af37;
+  margin-bottom: 3rem;
+  font-family: 'Crimson Text', serif;
+  font-style: italic;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+}
+
+.project-card {
+  background: linear-gradient(135deg, #f4e4c1 0%, #e8d4a8 100%);
+  border-radius: 10px;
+  padding: 2rem;
+  border: 3px solid #8b5a2b;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.project-card:hover::before {
+  left: 100%;
+}
+
+.project-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(255, 215, 0, 0.3);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.project-card h3 {
+  font-size: 1.5rem;
+  color: #2d1810;
+  font-family: 'Cinzel', serif;
+}
+
+.status {
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  font-family: 'Crimson Text', serif;
+}
+
+.status.completed {
+  background: #4caf50;
+  color: white;
+}
+
+.status.in-progress {
+  background: #ff9800;
+  color: white;
+}
+
+.project-description {
+  color: #3e2723;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  font-family: 'Crimson Text', serif;
+}
+
+.tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.tech-badge {
+  background: #8b5a2b;
+  color: #f4e4c1;
+  padding: 0.4rem 0.8rem;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  font-family: 'Crimson Text', serif;
+}
+
+.project-footer {
+  display: flex;
+  justify-content: center;
+}
+
+.view-project {
+  background: linear-gradient(135deg, #8b5a2b 0%, #5d4e37 100%);
+  color: #f4e4c1;
+  border: none;
+  padding: 0.8rem 2rem;
+  border-radius: 5px;
+  font-size: 1rem;
+  font-family: 'Cinzel', serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.view-project:hover {
+  background: linear-gradient(135deg, #ffd700 0%, #b8860b 100%);
+  color: #2d1810;
+  border-color: #8b5a2b;
+  transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .section-title {
+    font-size: 2rem;
+  }
+}
